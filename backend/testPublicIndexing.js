@@ -45,6 +45,7 @@ function setup(rows, { cap = 1000, failAt = Infinity, configured = true, resourc
       if (name === "@supabase/supabase-js") return { createClient: () => client };
       if (name === "../routes/stripe") return { getTrialPeriodDays: () => 3 };
       if (name === "../jobEligibility") return { isUsEligibleJob: (job) => job.location_raw !== "Kuwait" };
+      if (name === "../brand") return require("./brand");
       throw new Error(`Unexpected dependency: ${name}`);
     },
     process: { env: configured ? { SUPABASE_URL: "https://example.test", SUPABASE_ANON_KEY: "test", SUPABASE_SERVICE_ROLE_KEY: "server-test", PUBLIC_APP_URL: "https://rookcareers.com", NODE_TEST_CONTEXT: "1", SITEMAP_CACHE: "0" } : { SITEMAP_CACHE: "0" } },
@@ -116,7 +117,7 @@ test("directory renders complete paginated links without disclosing paid fields"
   assert.ok(!second.body.includes("Next page"));
   for (const res of [first, second]) {
     assert.ok(!res.body.includes("PRIVATE_") && !res.body.includes("private-application"));
-    assert.ok(res.body.includes("ROOK membership unlocks"));
+    assert.ok(res.body.includes("Health Rep Careers membership unlocks"));
   }
 });
 

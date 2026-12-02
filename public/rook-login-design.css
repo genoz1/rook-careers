@@ -5,7 +5,8 @@ body::before{left:0;width:36%;background-image:url('assets/login-design/desktop-
 body::after{right:0;width:29.4%;background-image:url('assets/login-design/desktop-right.webp')}
 .login-header{position:absolute;top:0;left:0;width:100%;height:90px;padding:10px 2.8%;display:flex;align-items:center;justify-content:space-between;background:#032957;color:#fff}
 .login-brand,.card-brand{display:flex;align-items:center;gap:16px;color:inherit;text-decoration:none}
-.login-brand img{width:68px;height:68px;border-radius:50%;object-fit:cover;background:#fff}.login-brand span{display:flex;align-items:center;gap:24px}.login-brand b{font-size:40px;letter-spacing:-1px}.login-brand small{font-size:22px;border-left:1px solid #889cb5;padding-left:24px}
+.login-brand img{width:68px;height:68px;border-radius:50%;object-fit:cover;background:#fff}
+.login-brand img.brand-lockup,.card-brand img.brand-lockup{width:min(240px,72vw);height:auto;max-height:64px;border-radius:8px;object-fit:contain;background:#fff;padding:4px 8px}.login-brand span{display:flex;align-items:center;gap:24px}.login-brand b{font-size:40px;letter-spacing:-1px}.login-brand small{font-size:22px;border-left:1px solid #889cb5;padding-left:24px}
 .login-private{font-size:18px;display:flex;align-items:center;gap:12px}.login-private::before{content:'♙';font-size:0;width:24px;height:30px;background:url('assets/v7-desktop/privacy.webp') center/contain no-repeat;filter:grayscale(1) brightness(0) invert(1)}
 .card{width:575px;max-width:calc(100% - 32px);padding:30px 43px 44px;border:0;border-radius:22px;box-shadow:0 12px 35px #17375812;margin-left:6.6%}
 .card-brand{justify-content:center;margin:0 0 40px}.card-brand img{width:88px;height:88px;border-radius:50%;object-fit:cover;background:#fff}.card-brand b{display:block;font-size:44px;line-height:1.2;letter-spacing:-1px}.card-brand small{display:block;font-size:14px;margin-top:5px}

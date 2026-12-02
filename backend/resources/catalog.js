@@ -15,6 +15,6 @@ function imageFor(slug, previous='') {
  const paths=[`/assets/resources/${c.image}.jpg`,`/assets/resources/${c.image}-alt.jpg`];
  return paths.find(p=>p!==previous)||paths[0];
 }
-const origin = () => (process.env.PUBLIC_APP_URL || 'https://rookcareers.com').replace(/\/$/,'');
+const origin = () => require('../brand').publicOrigin();
 const urlFor = slug => `${origin()}/resources/${slug}/`;
 module.exports={CATEGORIES,category,slugify,imageFor,origin,urlFor};

@@ -80,6 +80,14 @@ a{color:inherit}
 .rook-brand--light .rook-brand__word small{color:#9CC4FF}
 .rook-brand--compact .rook-brand__mark{width:36px;height:36px}
 .rook-brand--compact .rook-brand__word strong{font-size:18px}
+/* Full wordmark. The file already includes the tagline, so pages should not print it again. */
+.rook-brand img.brand-lockup,
+img.brand-lockup{
+  width:auto;height:46px;max-width:min(250px,62vw);
+  border-radius:8px;object-fit:contain;background:#fff;box-shadow:none;
+  padding:3px 8px;flex:0 1 auto;
+}
+.rook-brand--compact img.brand-lockup{height:38px;max-width:min(210px,56vw)}
 .rook-brand--mark-only .rook-brand__word{display:none}
 
 /* Full circular lockup (nav hero / splash) */
