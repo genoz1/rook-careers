@@ -88,9 +88,10 @@
     background:#fff; box-shadow:0 0 0 1px rgba(255,255,255,.18);
   }
   .logo img.brand-lockup{
-    width:auto; height:52px; max-width:min(260px, 46vw);
-    border-radius:8px; object-fit:contain; background:#fff; padding:4px 8px;
+    width:auto; height:80px; max-width:min(280px, 30vw);
+    border-radius:0; object-fit:contain; background:transparent; padding:0;
   }
+  .logo img.brand-lockup--on-light{display:none;}
   .logo-text{font-size:28px; letter-spacing:-0.03em;}
   .logo svg{width:26px; height:26px;}
   nav.links{
@@ -563,7 +564,8 @@
     header.nav .nav-inner{height:64px; display:flex; align-items:center; justify-content:space-between; padding:0 20px; max-width:none;}
     header.nav{background:#fff!important;}
     header.nav .logo .logo-text{color:var(--rm-navy)!important;}
-    header.nav .logo img.brand-lockup{height:52px; max-width:calc(100vw - 100px); background:transparent; padding:0;}
+    header.nav .logo img.brand-lockup--on-navy{display:none;}
+    header.nav .logo img.brand-lockup--on-light{display:block; height:52px; max-width:calc(100vw - 100px); background:transparent; padding:0;}
   }
 
 </style>
@@ -574,7 +576,8 @@
 <header class="nav">
   <div class="nav-inner">
     <a href="index.html" class="logo" aria-label="Health Rep Careers home">
-      <img class="brand-lockup" src="assets/health-rep-careers-logo.png" alt="Health Rep Careers by ROOK">
+      <img class="brand-lockup brand-lockup--on-navy" src="assets/health-rep-careers-logo-on-navy.png" alt="">
+      <img class="brand-lockup brand-lockup--on-light" src="assets/health-rep-careers-logo.png" alt="">
     </a>
     <nav class="links" aria-label="Primary">
       <a href="/resources/">Resources</a>
@@ -982,7 +985,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="logo" style="margin-bottom:14px;">
-          <img class="brand-lockup" src="assets/health-rep-careers-logo.png" alt="Health Rep Careers by ROOK" style="height:78px; width:auto; max-width:280px; background:#fff; border-radius:10px; padding:6px 10px; object-fit:contain;">
+          <img class="brand-lockup" src="assets/health-rep-careers-logo-on-navy.png" alt="Health Rep Careers by ROOK" style="height:92px; width:auto; max-width:320px; background:transparent; padding:0; object-fit:contain;">
         </div>
         <p>Health Rep Careers connects medical and veterinary sales professionals with opportunities that fit.</p>
       </div>
