@@ -28,12 +28,12 @@
 <link rel="apple-touch-icon" href="assets/rook-icon-180.png">
 <link rel="icon" href="assets/rook-icon-192.png" type="image/png" sizes="192x192">
 <meta name="theme-color" content="#071E41">
-<title>ROOK — Medical, Pharmaceutical, Medical Device &amp; Veterinary Sales Jobs</title>
-<meta name="description" content="ROOK matches experienced professionals with medical sales jobs, pharmaceutical sales jobs, medical device sales jobs, animal health sales jobs, and veterinary sales jobs — sourced directly from employer career sites and scored against your real background.">
+<title>Health Rep Careers by Health Rep Careers — Medical, Pharmaceutical, Medical Device &amp; Veterinary Sales Jobs</title>
+<meta name="description" content="Health Rep Careers matches experienced professionals with medical sales jobs, pharmaceutical sales jobs, medical device sales jobs, animal health sales jobs, and veterinary sales jobs — sourced directly from employer career sites and scored against your real background.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="rook-brand.css?v=1">
+<link rel="stylesheet" href="rook-brand.css?v=2">
 <style>
   :root{
     --navy:#071E41;
@@ -68,7 +68,7 @@
     background:var(--navy);
   }
   .nav-inner{
-    /* 3-column grid keeps ROOK and CTAs from being crushed when the
+    /* 3-column grid keeps Health Rep Careers and CTAs from being crushed when the
        link row is dense — Resources was overlapping the wordmark when
        the old space-between flex let centered links overflow left. */
     display:grid;
@@ -86,6 +86,10 @@
   .logo img.nav-mark{
     width:40px; height:40px; border-radius:50%; object-fit:cover;
     background:#fff; box-shadow:0 0 0 1px rgba(255,255,255,.18);
+  }
+  .logo img.brand-lockup{
+    width:auto; height:52px; max-width:min(260px, 46vw);
+    border-radius:8px; object-fit:contain; background:#fff; padding:4px 8px;
   }
   .logo-text{font-size:28px; letter-spacing:-0.03em;}
   .logo svg{width:26px; height:26px;}
@@ -474,7 +478,7 @@
   .mobile-menu-btn{display:none; background:none; border:none; width:34px; height:34px; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;}
   .mobile-menu-btn svg{width:24px; height:24px; color:#fff;}
   /* Mid-width desktop: tighten before collapsing the full link row.
-     Resources was previously flush against ROOK and read as one word. */
+     Resources was previously flush against Health Rep Careers and read as one word. */
   @media(max-width:1360px){
     .nav-inner{column-gap:24px; padding:16px 22px;}
     .logo-text{font-size:26px;}
@@ -496,7 +500,7 @@
     .mobile-menu.open{display:flex;}
     .mobile-menu a{color:#fff; opacity:0.85; font-size:15px; font-weight:500; padding:13px 0; border-bottom:1px solid rgba(255,255,255,0.08);}
     .mobile-menu a:last-child{border-bottom:none;}
-    /* Real bug this fixes: the "ROOK" wordmark kept its full 36px
+    /* Real bug this fixes: the "Health Rep Careers" wordmark kept its full 36px
        desktop size with no responsive override at all, and now that
        the header also has to fit Log In, Get Started, and the new
        hamburger button on the same line, it visually overlapped the
@@ -559,6 +563,7 @@
     header.nav .nav-inner{height:64px; display:flex; align-items:center; justify-content:space-between; padding:0 20px; max-width:none;}
     header.nav{background:#fff!important;}
     header.nav .logo .logo-text{color:var(--rm-navy)!important;}
+    header.nav .logo img.brand-lockup{height:40px; max-width:58vw;}
   }
 
 </style>
@@ -568,8 +573,8 @@
 
 <header class="nav">
   <div class="nav-inner">
-    <a href="index.html" class="logo" aria-label="ROOK home">
-      <img class="nav-mark" src="assets/rook-logo-circle-96.png" alt=""><span class="logo-text" style="font-family:var(--font-display); font-weight:700; letter-spacing:-0.03em; color:#EDF3FF; line-height:1;">ROOK</span>
+    <a href="index.html" class="logo" aria-label="Health Rep Careers home">
+      <img class="brand-lockup" src="assets/health-rep-careers-logo.png" alt="Health Rep Careers by ROOK">
     </a>
     <nav class="links" aria-label="Primary">
       <a href="/resources/">Resources</a>
@@ -606,7 +611,7 @@
     <div class="hero-text">
       <div class="eyebrow"><span class="dot"></span> Built exclusively for medical &amp; veterinary sales</div>
       <h1 class="hero-h">Medical Sales Jobs.<br><span class="accent">Without the Endless Searching.</span></h1>
-      <p class="hero-sub">ROOK collects current medical and veterinary sales jobs directly from employers and matches them to your territory and experience — see yours in about 2 minutes.</p>
+      <p class="hero-sub">Health Rep Careers collects current medical and veterinary sales jobs directly from employers and matches them to your territory and experience — see yours in about 2 minutes.</p>
       <p class="hero-fresh" id="heroFresh" hidden>
         <span class="hero-fresh-num" id="statNewJobs7d"></span>
         <span class="hero-fresh-label">new jobs added in the past 7 days</span>
@@ -662,7 +667,7 @@
       <div class="stat-label">Current opportunities, not recycled listings</div>
     </div>
   </div>
-  <p class="stats-sub">ROOK goes directly to employer career sites to uncover opportunities you may never see on a traditional job board — then matches them to your experience.</p>
+  <p class="stats-sub">Health Rep Careers goes directly to employer career sites to uncover opportunities you may never see on a traditional job board — then matches them to your experience.</p>
 </section>
 
 <section class="benefits">
@@ -673,7 +678,7 @@
       <div class="benefit-item">
         <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M5 7v12a2 2 0 002 2h10a2 2 0 002-2V7M9 7V5a3 3 0 016 0v2"/></svg></div>
         <div class="label">Direct from employers</div>
-        <div class="desc">ROOK watches company career sites so you see current openings — including ones that never get wide job-board distribution.</div>
+        <div class="desc">Health Rep Careers watches company career sites so you see current openings — including ones that never get wide job-board distribution.</div>
       </div>
       <div class="benefit-item">
         <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/></svg></div>
@@ -683,14 +688,14 @@
       <div class="benefit-item">
         <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
         <div class="label">One profile, ongoing matches</div>
-        <div class="desc">Build your profile once. ROOK keeps surfacing new fits as roles appear — without re-entering the same résumé everywhere.</div>
+        <div class="desc">Build your profile once. Health Rep Careers keeps surfacing new fits as roles appear — without re-entering the same résumé everywhere.</div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- New trust/credibility section, inserted per direct instruction at
-     the homepage midpoint — after the visitor has seen what ROOK does
+     the homepage midpoint — after the visitor has seen what Health Rep Careers does
      (benefits, how it works, sample jobs) but before the later
      conversion sections (split, testimonials, final CTA). No existing
      section was moved, edited, or restyled to make room for this. -->
@@ -699,7 +704,7 @@
     <div class="section-head">
       <div class="section-eyebrow">Direct Sourcing</div>
       <h2>We Search Employer Career Sites Directly</h2>
-      <p>ROOK searches employer career sites directly for medical, healthcare, and related sales opportunities — so you can spend less time checking career pages.</p>
+      <p>Health Rep Careers searches employer career sites directly for medical, healthcare, and related sales opportunities — so you can spend less time checking career pages.</p>
     </div>
 
     <div style="text-align:center; margin-bottom:40px; display:none" aria-hidden="true">
@@ -747,8 +752,8 @@
 <section class="preview-strip">
   <div class="wrap">
     <div class="section-head">
-      <div class="section-eyebrow">Why ROOK</div>
-      <h2>Job boards make you search. ROOK makes roles come to you.</h2>
+      <div class="section-eyebrow">Why Health Rep Careers</div>
+      <h2>Job boards make you search. Health Rep Careers makes roles come to you.</h2>
       <p>Same career move — far less time wasted on keyword noise and recycled listings.</p>
     </div>
     <div class="contrast-grid">
@@ -762,7 +767,7 @@
         </ul>
       </div>
       <div class="contrast-card win">
-        <h3>ROOK</h3>
+        <h3>Health Rep Careers</h3>
         <ul>
           <li>Medical &amp; veterinary sales only</li>
           <li>Sourced from employer career sites</li>
@@ -790,7 +795,7 @@
       <div class="proof-why">
         <div class="proof-label">What membership unlocks</div>
         <h3>See employers, scores, and next steps</h3>
-        <p>Build a profile once. ROOK ranks live roles to your territory and experience, then gives you the tools to apply with a tailored résumé.</p>
+        <p>Build a profile once. Health Rep Careers ranks live roles to your territory and experience, then gives you the tools to apply with a tailored résumé.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Full employer names and match scores</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Territory and specialty fit before you apply</li>
@@ -810,7 +815,7 @@
     <div class="section-head">
       <div class="section-eyebrow">How It Works</div>
       <h2>Three steps to your next role</h2>
-      <p>No more scrolling job boards. Build one profile and let ROOK do the searching.</p>
+      <p>No more scrolling job boards. Build one profile and let Health Rep Careers do the searching.</p>
     </div>
     <div class="steps">
       <div class="step">
@@ -821,7 +826,7 @@
       <div class="step">
         <div class="num">2</div>
         <h3>Get matched</h3>
-        <p>ROOK evaluates open roles across medical and veterinary sales and ranks the ones that genuinely fit you.</p>
+        <p>Health Rep Careers evaluates open roles across medical and veterinary sales and ranks the ones that genuinely fit you.</p>
       </div>
       <div class="step">
         <div class="num">3</div>
@@ -840,7 +845,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="section-eyebrow">Live inventory</div>
-      <h2 id="jobsSectionTitle">Roles ROOK is adding right now</h2>
+      <h2 id="jobsSectionTitle">Roles Health Rep Careers is adding right now</h2>
       <p id="jobsSectionSub">A live sample from current openings — titles and locations only, so the page stays fast and employer details stay behind membership.</p>
     </div>
     <div class="live-finds" id="liveFinds" hidden>
@@ -891,7 +896,7 @@
     <div class="split-card" id="seekers">
       <div class="tag">For medical &amp; veterinary sales pros</div>
       <h3>Stop searching. Start matching.</h3>
-      <p>Build one career profile and let ROOK continuously surface roles worth your time — with a clear explanation of why each one fits.</p>
+      <p>Build one career profile and let Health Rep Careers continuously surface roles worth your time — with a clear explanation of why each one fits.</p>
       <ul class="split-list">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Curated matches, not generic keyword search</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>See why a role fits before you apply</li>
@@ -915,7 +920,7 @@
         <div class="t-person"><div class="t-avatar">JM</div><div><div class="t-name">J. Martinez</div><div class="t-role">Territory Manager, Veterinary Diagnostics</div></div></div>
       </div>
       <div class="t-card">
-        <p class="t-quote">"Most sites bury animal health under generic healthcare. ROOK knows the difference between distribution and capital equipment roles."</p>
+        <p class="t-quote">"Most sites bury animal health under generic healthcare. Health Rep Careers knows the difference between distribution and capital equipment roles."</p>
         <div class="t-person"><div class="t-avatar">SK</div><div><div class="t-name">S. Kim</div><div class="t-role">Regional Account Manager, Capital Equipment</div></div></div>
       </div>
       <div class="t-card">
@@ -957,7 +962,7 @@
   <div class="wrap">
     <div class="cta-banner">
       <h2>Your next role is already out there.</h2>
-      <p>Build your profile once. ROOK does the searching from here.</p>
+      <p>Build your profile once. Health Rep Careers does the searching from here.</p>
       <div class="cta-trust">No free trial · Cancel anytime · Built only for med &amp; vet sales</div>
       <div class="actions">
         <a href="rook-onboarding-v8.html" class="btn btn-primary">Find Your Next Role</a>
@@ -977,9 +982,9 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="logo" style="margin-bottom:14px;">
-          <img src="assets/rook-logo-circle-180.png" alt="ROOK Medical Sales Careers" style="height:72px; width:72px; border-radius:50%; object-fit:cover; display:block; background:#fff;">
+          <img class="brand-lockup" src="assets/health-rep-careers-logo.png" alt="Health Rep Careers by ROOK" style="height:78px; width:auto; max-width:280px; background:#fff; border-radius:10px; padding:6px 10px; object-fit:contain;">
         </div>
-        <p>ROOK connects medical and veterinary sales professionals with opportunities that fit.</p>
+        <p>Health Rep Careers connects medical and veterinary sales professionals with opportunities that fit.</p>
       </div>
       <div>
         <h5>For Job Seekers</h5>
@@ -1158,7 +1163,7 @@
           ? 'Nearby openings first, plus a few national roles when the local sample is thin — titles and locations only.'
           : 'A live sample near your ZIP — titles and locations only, so the page stays fast.';
       } else {
-        titleEl.textContent = 'Roles ROOK is adding right now';
+        titleEl.textContent = 'Roles Health Rep Careers is adding right now';
         subEl.textContent = 'A live sample from current openings — titles and locations only, so the page stays fast and employer details stay behind membership.';
       }
     }

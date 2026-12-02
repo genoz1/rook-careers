@@ -17,7 +17,7 @@
 
 const REQUEST_TIMEOUT_MS = 20_000;
 
-async function sendEmail({ to, subject, html, replyTo, fromName = "ROOK", idempotencyKey }) {
+async function sendEmail({ to, subject, html, replyTo, fromName = process.env.DIGEST_FROM_NAME || "Health Rep Careers by ROOK", idempotencyKey }) {
   if (!process.env.RESEND_API_KEY) {
     throw new Error("RESEND_API_KEY is not configured");
   }

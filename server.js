@@ -4,6 +4,7 @@ const path = require("path");
 
 const app = express();
 app.set('trust proxy',1);
+app.use(require("./backend/legacyDomainRedirect"));
 const publicSeo = require("./backend/publicSeo");
 app.use(publicSeo.headers);
 app.use(require('./backend/socialShortLinks').createRouter());
@@ -184,7 +185,7 @@ app.use(express.static(path.join(__dirname, "public"), {
 }));
 
 app.get("*", (req, res) => {
-  res.status(404).set("X-Robots-Tag","noindex").send('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page Not Found | ROOK</title></head><body><main><h1>Page not found</h1><p>This address is not available.</p><a href="/">ROOK home</a> · <a href="/jobs">Browse job previews</a></main></body></html>');
+  res.status(404).set("X-Robots-Tag","noindex").send('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page Not Found | Health Rep Careers</title></head><body><main><h1>Page not found</h1><p>This address is not available.</p><a href="/">Health Rep Careers home</a> · <a href="/jobs">Browse job previews</a></main></body></html>');
 });
 
 app.listen(PORT, () => {

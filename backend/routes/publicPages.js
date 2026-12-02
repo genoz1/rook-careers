@@ -24,7 +24,8 @@ const supabaseAnon = isConfigured
   ? createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY)
   : null;
 
-const APP_BASE_URL = (process.env.PUBLIC_APP_URL || "https://rookcareers.com").replace(/\/$/, "");
+const { publicOrigin, SHORT_NAME } = require("../brand");
+const APP_BASE_URL = publicOrigin();
 const {CATEGORIES, FLORIDA, createInventoryLoader, fetchApprovedJobPages} = require("../seoInventory");
 const {createCollectionHandler, createRelatedArticleLoader, hasFilters} = require("../seoCollections");
 const loadSeoInventory = createInventoryLoader(supabaseAnon);
@@ -108,7 +109,7 @@ function pageShell({ title, description, canonicalUrl, ogImage, bodyHtml, jsonLd
 </head>
 <body>
   <div class="topbar">
-    <a href="/" class="logo"><img src="/assets/rook-icon-192.png" alt="ROOK" style="height:22px; width:auto;">ROOK</a>
+    <a href="/" class="logo" aria-label="Health Rep Careers home"><img class="brand-lockup" src="/assets/health-rep-careers-logo.png" alt="Health Rep Careers by ROOK" style="height:44px; width:auto; max-width:220px; background:#fff; border-radius:8px; padding:3px 7px; object-fit:contain;"></a>
     <a href="/rook-login.html?return=${encodeURIComponent(canonicalUrl)}" class="btn btn-outline">Log In</a>
   </div>
   <div class="container">
@@ -190,7 +191,7 @@ router.get("/jobs/:id", async (req, res, next) => {
   gtag('js', new Date());
   gtag('config', 'G-LDG2CL5Z8R');
 </script>
-<title>Job Not Found | ROOK</title>
+<title>Job Not Found | Health Rep Careers</title>
 <style>
   body{font-family:-apple-system,'Segoe UI',sans-serif; background:#F5F7FA; color:#0B1D3A; margin:0; padding:0;}
   .wrap{max-width:560px; margin:0 auto; padding:100px 24px; text-align:center;}
@@ -228,7 +229,7 @@ router.get("/jobs/:id", async (req, res, next) => {
       <a class="btn btn-primary" href="/rook-onboarding-v8.html?${escapeHtml(query.toString())}">Browse protected matches</a>
       <p style="font-size:13px;margin-top:16px">Preview first, then choose a paid access option when you want full details.</p>
     </section><script src="/rook-attribution.js"></script>`;
-  res.send(pageShell({title:`${title} — ROOK`,description,canonicalUrl,bodyHtml,jobId:job.id,
+  res.send(pageShell({title:`${title} — ${SHORT_NAME}`,description,canonicalUrl,bodyHtml,jobId:job.id,
     jsonLd:{'@context':'https://schema.org','@type':'WebPage',name:title,description,url:canonicalUrl}}));
 
 });
@@ -261,14 +262,14 @@ router.get("/jobs", async (req, res) => {
     const pageUrl = (number) => number === 1 ? "/jobs" : `/jobs?page=${number}`;
     const bodyHtml = `
       <h1 style="font-size:28px;margin-bottom:16px;">Medical sales job previews${page > 1 ? ` — page ${page}` : ""}</h1>
-      <p style="line-height:1.7;margin-bottom:24px;">Explore current opportunities by broad industry and role. ROOK membership unlocks job titles, employers, full details and application links.</p>
+      <p style="line-height:1.7;margin-bottom:24px;">Explore current opportunities by broad industry and role. Health Rep Careers membership unlocks job titles, employers, full details and application links.</p>
       <p style="margin-bottom:24px;"><a href="/rook-browse.html" style="color:var(--royal);">Find roles near your ZIP code</a></p>
       ${eligibleData.slice(0, pageSize).map(job => { const safe = project(job); return `<a href="/jobs/${escapeHtml(job.id)}" style="display:block;background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px;"><h2 style="font-size:17px;margin-bottom:6px;">${escapeHtml(safe.role_type || 'Sales opportunity')}</h2><p style="color:var(--muted);">${escapeHtml([(safe.industry_classification.labels || []).join(' · '), safe.territory_type || safe.location_label, safe.freshness_label].filter(Boolean).join(' · '))}</p></a>`; }).join("") || "<p>No open roles right now. Please check back soon.</p>"}
       <nav aria-label="Job directory pages" style="display:flex;justify-content:space-between;gap:16px;margin-top:24px;">
         ${page > 1 ? `<a href="${pageUrl(page - 1)}" class="btn btn-outline">Previous page</a>` : ""}
         ${data.length > pageSize ? `<a href="${pageUrl(page + 1)}" class="btn btn-outline">Next page</a>` : ""}
       </nav>`;
-    return res.send(pageShell({ title: `Medical Sales Job Previews${page > 1 ? ` — Page ${page}` : ""} — ROOK`, description: "Explore current medical sales opportunities. Unlock job titles, employer details and personalized matching with ROOK membership.", canonicalUrl: `${APP_BASE_URL}${pageUrl(page)}`, bodyHtml, noindex:hasFilters(req.query) }));
+    return res.send(pageShell({ title: `Medical Sales Job Previews${page > 1 ? ` — Page ${page}` : ""} — ${SHORT_NAME}`, description: "Explore current medical sales opportunities. Unlock job titles, employer details and personalized matching with Health Rep Careers membership.", canonicalUrl: `${APP_BASE_URL}${pageUrl(page)}`, bodyHtml, noindex:hasFilters(req.query) }));
   } catch (_) {
     return res.status(503).set("Retry-After", "300").send("Job directory temporarily unavailable.");
   }

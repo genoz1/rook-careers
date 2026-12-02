@@ -126,18 +126,15 @@ function renderDigestHtml({ name, jobs, appBaseUrl, subscribed, hasNewJobs }) {
     : `<p style="margin:0; font-size:14px; color:#5B6B85;">${jobs.length === 1 ? "This role is" : `These ${jobs.length} roles are`} waiting for you — subscribe to see who's hiring and apply directly:</p>`;
 
   const footerLine = subscribed
-    ? `<a href="${appBaseUrl}/rook-dashboard.html" style="color:#1463FF; font-size:13px; font-weight:600; text-decoration:none;">See all your matches on ROOK →</a>`
-    : `<a href="${appBaseUrl}/rook-onboarding-v8.html" style="background:#1463FF; color:#fff; padding:12px 24px; border-radius:6px; font-size:14px; font-weight:700; text-decoration:none; display:inline-block;">Join ROOK to see who's hiring →</a>`;
+    ? `<a href="${appBaseUrl}/rook-dashboard.html" style="color:#1463FF; font-size:13px; font-weight:600; text-decoration:none;">See all your matches on Health Rep Careers →</a>`
+    : `<a href="${appBaseUrl}/rook-onboarding-v8.html" style="background:#1463FF; color:#fff; padding:12px 24px; border-radius:6px; font-size:14px; font-weight:700; text-decoration:none; display:inline-block;">Join Health Rep Careers to see who's hiring →</a>`;
 
   return `
     <div style="font-family:-apple-system,Helvetica,Arial,sans-serif; max-width:600px; margin:0 auto; background:#fff;">
 
       <!-- Header -->
-      <div style="background:linear-gradient(135deg, #071E41 0%, #0B2A5C 100%); padding:32px 24px; text-align:center;">
-        <div style="margin-bottom:6px;">
-          <span style="color:#fff; font-size:30px; font-weight:800; letter-spacing:0.1em; font-family:Georgia,serif;">ROOK</span>
-        </div>
-        <div style="color:#7BAFD4; font-size:11px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase;">Medical &amp; Veterinary Sales Careers</div>
+      <div style="background:#ffffff; padding:24px; text-align:center; border-bottom:4px solid #071E41;">
+        <img src="${appBaseUrl}/assets/health-rep-careers-logo.png" alt="Health Rep Careers by ROOK" width="280" style="width:280px; max-width:100%; height:auto; display:inline-block;">
       </div>
 
       <!-- Intro -->
@@ -154,7 +151,7 @@ function renderDigestHtml({ name, jobs, appBaseUrl, subscribed, hasNewJobs }) {
       <!-- Footer -->
       <div style="padding:28px 24px; text-align:center; border-top:1px solid #E3E8F0; margin-top:4px;">
         ${footerLine}
-        <p style="margin:16px 0 0; font-size:11px; color:#9BAABB;">You're receiving ROOK daily job alerts. Receiving alerts does not require a paid subscription.<br>Manage email preferences from your dashboard.</p>
+        <p style="margin:16px 0 0; font-size:11px; color:#9BAABB;">You're receiving Health Rep Careers by ROOK daily job alerts. Receiving alerts does not require a paid subscription.<br><a href="${appBaseUrl}/rook-settings.html" style="color:#5B6B85;">Manage email preferences</a></p>
       </div>
 
     </div>`;
@@ -247,8 +244,8 @@ async function sendDigestForCandidate(supabase, profile, appBaseUrl) {
 
   if (!html) return { sent: false, reason: "no_valid_alert_jobs" };
   const subjectNew = `🔥 ${validFreshCount} new medical sales job${validFreshCount === 1 ? "" : "s"} matching your location`;
-  const subjectFallback = `Your top ${emailJobs.length} medical sales match${emailJobs.length === 1 ? "" : "es"} on ROOK`;
-  const subjectNonSub = `${emailJobs.length} job${emailJobs.length === 1 ? "" : "s"} waiting for you on ROOK — see who's hiring`;
+  const subjectFallback = `Your top ${emailJobs.length} medical sales match${emailJobs.length === 1 ? "" : "es"} on Health Rep Careers`;
+  const subjectNonSub = `${emailJobs.length} job${emailJobs.length === 1 ? "" : "s"} waiting for you on Health Rep Careers — see who's hiring`;
 
   await sendEmail({
     to: profile.email,

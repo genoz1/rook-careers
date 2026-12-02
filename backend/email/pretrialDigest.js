@@ -5,8 +5,8 @@ const {sendEmail}=require('./resend');
 const {escapeHtml}=require('./dailyDigest');
 function renderPretrialDigest(jobs,base,token) {
   // Project raw records first. No titles, employers, job IDs, prose or URLs escape.
-  const rows=jobs.map(project).map(j=>`<li style="margin:20px 0"><strong>${escapeHtml(j.role_type || 'Sales opportunity')}</strong><br>${escapeHtml(j.industry_classification.labels.join(' · '))}${j.territory_type?'<br>'+escapeHtml(j.territory_type):''}<br>A new opportunity matches your ROOK search.</li>`).join('');
-  return `<div style="font:16px system-ui;max-width:600px;margin:auto;color:#062d55"><h1>New ROOK matches</h1><ul>${rows}</ul><p><a href="${escapeHtml(base)}/rook-onboarding-v8.html?from=job_alert">View My Matches</a></p><p style="font-size:12px">You requested ROOK job-match emails. <a href="${escapeHtml(base)}/api/v7/alerts/unsubscribe?token=${encodeURIComponent(token)}">Unsubscribe</a></p></div>`;
+  const rows=jobs.map(project).map(j=>`<li style="margin:20px 0"><strong>${escapeHtml(j.role_type || 'Sales opportunity')}</strong><br>${escapeHtml(j.industry_classification.labels.join(' · '))}${j.territory_type?'<br>'+escapeHtml(j.territory_type):''}<br>A new opportunity matches your Health Rep Careers search.</li>`).join('');
+  return `<div style="font:16px system-ui;max-width:600px;margin:auto;color:#062d55"><img src="${escapeHtml(base)}/assets/health-rep-careers-logo.png" alt="Health Rep Careers by ROOK" width="280" style="width:280px;max-width:100%;height:auto"><h1>New Health Rep Careers matches</h1><ul>${rows}</ul><p><a href="${escapeHtml(base)}/rook-onboarding-v8.html?from=job_alert">View My Matches</a></p><p style="font-size:12px">You requested Health Rep Careers by ROOK job-match emails. <a href="${escapeHtml(base)}/api/v7/alerts/unsubscribe?token=${encodeURIComponent(token)}">Unsubscribe</a></p></div>`;
 }
 async function sendPretrialDigest(db,lead,base,deps={}) {
   if(!lead.digest_enabled) return {sent:false,reason:'opted_out'};
@@ -30,7 +30,7 @@ async function sendPretrialDigest(db,lead,base,deps={}) {
   const recheck=await db.rpc('pretrial_alert_eligible',{p_id:lead.id});
   if(recheck.error) throw recheck.error;
   if(!recheck.data) return {sent:false,reason:'opted_out_before_send'};
-  await (deps.sendEmail || sendEmail)({to:lead.email,subject:`${selected.length} new ROOK match${selected.length===1?'':'es'}`,html:renderPretrialDigest(selected,base.replace(/\/$/,''),lead.unsubscribe_token),idempotencyKey:`pretrial-${lead.id}-${require('crypto').createHash('sha256').update(selected.map(j=>j.id).sort().join(',')).digest('hex')}`});
+  await (deps.sendEmail || sendEmail)({to:lead.email,subject:`${selected.length} new Health Rep Careers match${selected.length===1?'':'es'}`,html:renderPretrialDigest(selected,base.replace(/\/$/,''),lead.unsubscribe_token),idempotencyKey:`pretrial-${lead.id}-${require('crypto').createHash('sha256').update(selected.map(j=>j.id).sort().join(',')).digest('hex')}`});
   return {sent:true,jobCount:selected.length};
 }
 async function sendPretrialDigests(db,base) {

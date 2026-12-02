@@ -38,10 +38,11 @@ function buildSubscriptionConfirmationEmail(authorization, { publicAppUrl = 'htt
       <li><strong>Renewal:</strong> none — this pass does not renew</li>`;
   }
 
-  const subject = `ROOK membership confirmed — ${planLabel}`;
+  const subject = `Health Rep Careers membership confirmed — ${planLabel}`;
   const html = `<!doctype html><html><body style="font-family:Inter,Arial,sans-serif;color:#0b294f;line-height:1.55">
-  <h1 style="font-size:22px;margin:0 0 12px">Your ROOK membership is active</h1>
-  <p>Thanks for joining ROOK Careers. This email confirms your purchase authorization and billing details.</p>
+  <img src="${escapeHtml(String(publicAppUrl).replace(/\/$/, ''))}/assets/health-rep-careers-logo.png" alt="Health Rep Careers by ROOK" width="280" style="width:280px;max-width:100%;height:auto">
+  <h1 style="font-size:22px;margin:12px 0">Your Health Rep Careers membership is active</h1>
+  <p>Thanks for joining Health Rep Careers by ROOK. This email confirms your ROOK Careers purchase authorization and billing details.</p>
   <ul style="padding-left:18px">${pricingHtml}
     <li><strong>Cancellation:</strong> ${escapeHtml(authorization.cancellation_summary)}</li>
     <li><strong>Terms version accepted:</strong> ${escapeHtml(authorization.terms_version)}</li>
