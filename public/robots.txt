@@ -6,6 +6,6 @@ Disallow: /api/
 # JSON API routes are not for indexing — crawling /api/jobs caused
 # expensive full-inventory work without SEO value.
 
-Sitemap: https://rookcareers.com/sitemap.xml
-Sitemap: https://rookcareers.com/resources/sitemap.xml
-Sitemap: https://rookcareers.com/news/sitemap.xml
+Sitemap: https://healthrepcareers.com/sitemap.xml
+Sitemap: https://healthrepcareers.com/resources/sitemap.xml
+Sitemap: https://healthrepcareers.com/news/sitemap.xml
